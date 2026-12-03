@@ -81,8 +81,12 @@ the image, both just want PostGIS and TimescaleDB in the same server:
 
 ```yaml
 ltss_turbo:
-  db_url: postgresql://homeassistant:password@postgres:5432/homeassistant
+  db_url: postgresql+psycopg2://homeassistant:password@postgres:5432/homeassistant
 ```
+
+Name the driver in the URL. Home Assistant 2026.12 ships SQLAlchemy 2.1, where a bare
+`postgresql://` selects psycopg 3 — which Home Assistant does not install — and LTSS Turbo then
+fails to load with `No module named 'psycopg'`, reported as "could not connect to database".
 
 `CREATE EXTENSION` is issued by the integration itself, so any database works; the compose
 file's `homeassistant` database already has both extensions loaded.
